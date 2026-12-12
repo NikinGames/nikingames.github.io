@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirava · Elektrikli araçla uzun yol planlayıcı</title>
+<meta name="description" content="Mirava, elektrikli araçla uzun yolculuğu baştan sona planlar: nerede durulacağı, ne kadar şarj edileceği, varışta kalan şarj ve yolculuğun maliyeti. Telefonda ve Android Auto'da.">
+<meta property="og:title" content="Mirava">
+<meta property="og:description" content="Yolculuğun tamamı, yola çıkmadan önce. Türkiye için elektrikli araç rota ve şarj planlayıcısı.">
+<meta property="og:image" content="https://nikingames.github.io/img/ikon-512.png">
+<link rel="icon" href="img/ikon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--lacivert:#070b1f;--koyu:#0b1030;--turuncu:#ff8a1f;--mavi:#1f6bff;--yesil:#30d158;--metin:#0d1022;--ikincil:#4a4f66;--cizgi:#e4e5ec}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:var(--metin);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.kap{max-width:1200px;margin:0 auto;padding:0 40px}
+.ust-etiket{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ikincil)}
+.ust-etiket b{color:var(--turuncu);font-weight:700}
+h1{font-size:64px;line-height:1.02;letter-spacing:-.035em;font-weight:800}
+h1 span{color:var(--turuncu)}
+h2{font-size:44px;line-height:1.08;letter-spacing:-.03em;font-weight:800}
+p.giris{font-size:20px;line-height:1.6;color:var(--ikincil);max-width:520px}
+/* Üst çubuk */
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--cizgi)}
+header .kap{display:flex;align-items:center;height:68px;gap:28px}
+.marka{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.18em;font-size:13px}
+.marka img{width:34px;height:34px;border-radius:9px}
+.marka i{width:1px;height:18px;background:var(--cizgi)}
+.marka small{font-weight:600;color:var(--ikincil);letter-spacing:.18em}
+nav{margin-left:auto;display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--ikincil)}
+nav a:hover{color:var(--metin)}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--metin);color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px}
+.play svg{width:18px;height:18px}
+.play.acik{background:#fff;color:var(--metin)}
+/* Giriş */
+.giris-bolum{padding:84px 0 40px;border-bottom:1px solid var(--cizgi)}
+.giris-izgara{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.giris-izgara h1{margin:22px 0 26px}
+.cizgi-vurgu{width:96px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--turuncu),#ffb43a)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;padding-top:22px;border-top:1px solid var(--cizgi)}
+.meta div{font-size:16px;font-weight:600}
+.meta small{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ikincil);margin-bottom:6px}
+.eylem{display:flex;gap:14px;margin-top:36px;align-items:center}
+.ikincil-baglanti{font-weight:600;font-size:15px;border-bottom:2px solid var(--turuncu);padding-bottom:2px}
+.telefon{display:flex;justify-content:center}
+.telefon img{width:100%;max-width:340px;filter:drop-shadow(0 30px 50px rgba(7,11,31,.28))}
+/* Bölüm başlığı */
+.bolum{padding:110px 0}
+.bolum-ust{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;padding-bottom:40px;border-bottom:1px solid var(--cizgi)}
+.bolum-ust h2{margin-top:16px}
+.bolum-ust p{font-size:18px;line-height:1.65;color:var(--ikincil)}
+/* Sorular */
+.sorular{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--cizgi);border-top:none}
+.soru{padding:40px 34px 44px;border-right:1px solid var(--cizgi)}
+.soru:last-child{border-right:none}
+.soru .no{font-size:13px;font-weight:700;color:var(--turuncu);letter-spacing:.1em}
+.soru h3{font-size:26px;letter-spacing:-.02em;margin:56px 0 12px}
+.soru p{font-size:16px;line-height:1.65;color:var(--ikincil)}
+.soru .cevap{margin-top:18px;padding-top:16px;border-top:1px solid var(--cizgi);font-size:15px;font-weight:600;color:var(--metin)}
+/* Koyu bölüm */
+.koyu{background:radial-gradient(120% 90% at 10% 0%,#1b2160 0%,var(--lacivert) 55%,#03050f 100%);color:#fff}
+.koyu .ust-etiket{color:#9aa3c7}
+.koyu h2 span{color:var(--turuncu)}
+.yolda{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:center;margin-top:56px}
+.yolda .aa{width:100%;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)}
+.yolda .tel{width:100%;max-width:300px;border-radius:32px;justify-self:center;filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
+.ilkeler{margin-top:70px;border-top:1px solid rgba(255,255,255,.14)}
+.ilke{display:grid;grid-template-columns:70px 1fr 1.3fr;gap:24px;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:baseline}
+.ilke .no{color:var(--turuncu);font-weight:700;font-size:14px}
+.ilke b{font-size:20px;font-weight:700}
+.ilke p{color:#c3c8e0;font-size:16px;line-height:1.6}
+/* Togg */
+.togg{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;margin-top:56px}
+.togg ul{list-style:none;border-top:1px solid var(--cizgi)}
+.togg li{padding:22px 0;border-bottom:1px solid var(--cizgi);display:grid;grid-template-columns:28px 1fr;gap:14px}
+.togg li i{width:10px;height:10px;border-radius:50%;background:var(--yesil);margin-top:8px}
+.togg li b{display:block;font-size:19px;margin-bottom:4px}
+.togg li span{color:var(--ikincil);font-size:16px;line-height:1.55}
+.togg .tel img{width:100%;max-width:330px;display:block;margin:0 auto;filter:drop-shadow(0 30px 50px rgba(7,11,31,.25))}
+/* Ekip */
+.ekip{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;margin-top:56px}
+.kisi{border-top:2px solid var(--metin);padding-top:22px}
+.kisi .rol{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ikincil)}
+.kisi h3{font-size:30px;letter-spacing:-.02em;margin:26px 0 6px}
+.kisi .alan{font-weight:600;font-size:16px;margin-bottom:18px}
+.kisi p{color:var(--ikincil);line-height:1.65;font-size:16px}
+/* Son çağrı */
+.son{padding:110px 0;text-align:center;border-top:1px solid var(--cizgi)}
+.son img{width:96px;height:96px;border-radius:24px;margin-bottom:28px;box-shadow:0 18px 40px rgba(7,11,31,.25)}
+.son h2{margin-bottom:16px}
+.son p{color:var(--ikincil);font-size:18px;margin-bottom:32px}
+footer{border-top:1px solid var(--cizgi);padding:28px 0;font-size:14px;color:var(--ikincil)}
+footer .kap{display:flex;gap:22px;align-items:center}
+footer b{color:var(--metin)}
+footer .sag{margin-left:auto;display:flex;gap:22px}
+footer a:hover{color:var(--metin)}
+@media (max-width:900px){
+  .kap{padding:0 22px} h1{font-size:44px} h2{font-size:34px}
+  nav{display:none} header .play{margin-left:auto;padding:10px 16px;font-size:14px}
+  .giris-izgara,.bolum-ust,.yolda,.togg,.ekip{grid-template-columns:1fr;gap:36px}
+  .sorular{grid-template-columns:1fr} .soru{border-right:none;border-bottom:1px solid var(--cizgi)} .soru h3{margin-top:28px}
+  .meta{grid-template-columns:1fr;gap:16px}
+  .ilke{grid-template-columns:40px 1fr} .ilke p{grid-column:2}
+  .bolum{padding:72px 0} footer .kap{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header><div class="kap">
+  <a class="marka" href="#"><img src="img/mirava.png" alt="Mirava"><span>MİRAVA</span><i></i><small>2026</small></a>
+  <nav><a href="#sorun">Neden</a><a href="#yolda">Yolda</a><a href="#togg">Togg</a><a href="#ekip">Ekip</a></nav>
+  <a class="play" href="https://play.google.com/store/apps/details?id=com.nikingames.sarjrota" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20.3 12.6a.7.7 0 0 0 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6Z"/></svg>Google Play</a>
+</div></header>
+
+<section class="giris-bolum"><div class="kap giris-izgara">
+  <div>
+    <div class="ust-etiket"><b>Elektrikli araç</b> &nbsp;/&nbsp; Türkiye</div>
+    <h1>Yolculuğun tamamı,<br><span>yola çıkmadan önce.</span></h1>
+    <div class="cizgi-vurgu"></div>
+    <p class="giris" style="margin-top:26px">Mirava uzun yolu sizin yerinize planlar. Nerede duracağınızı, ne kadar şarj edeceğinizi, vardığınızda ne kadar şarjınız kalacağını ve yolculuğun kaça mal olacağını tek ekranda gösterir.</p>
+    <div class="eylem">
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.nikingames.sarjrota" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20.3 12.6a.7.7 0 0 0 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6Z"/></svg>Google Play'de</a>
+      <a class="ikincil-baglanti" href="#yolda">Nasıl çalışır</a>
+    </div>
+    <div class="meta">
+      <div><small>Kapsam</small>Türkiye'deki tüm şarj ağları</div>
+      <div><small>Ekran</small>Telefon ve Android Auto</div>
+      <div><small>Ses</small>Doğal Türkçe yönlendirme</div>
+    </div>
+  </div>
+  <div class="telefon"><img src="img/oneri-rota.png" alt="Mirava'da Ankara'dan Antalya'ya plan: iki şarj molası ve her durakta batarya"></div>
+</div></section>
+
+<section class="bolum" id="sorun"><div class="kap">
+  <div class="bolum-ust">
+    <div><div class="ust-etiket"><b>01</b> &nbsp;/&nbsp; Neden</div><h2>Uzun yoldan önce<br>herkes aynı üç şeyi sorar.</h2></div>
+    <p>Şarj ağlarının uygulamaları yalnız kendi istasyonlarını gösterir, haritalar yerel fiyatları bilmez. Sürücü cevabı birkaç uygulamadan toplar ve gerisini tahmin eder.</p>
+  </div>
+  <div class="sorular">
+    <div class="soru"><div class="no">01</div><h3>Nerede duracağım?</h3><p>Hangi istasyon yolun üzerinde, hangisi uygun hızda, hangisi gerçekten açık?</p><div class="cevap">Mirava tüm ağlar arasından en uygun durakları seçer.</div></div>
+    <div class="soru"><div class="no">02</div><h3>Şarjım yetecek mi?</h3><p>Bir sonraki durağa ve gideceğim yere ne kadar şarjla varırım?</p><div class="cevap">Her durakta varış ve çıkış şarjı önceden görünür.</div></div>
+    <div class="soru"><div class="no">03</div><h3>Ne kadar tutacak?</h3><p>Fiyatlar ağdan ağa değişir, indirimleri tek tek kontrol etmek gerekir.</p><div class="cevap">Toplam maliyet, size özel indirimlerle birlikte hesaplanır.</div></div>
+  </div>
+</div></section>
+
+<section class="bolum koyu" id="yolda"><div class="kap">
+  <div class="ust-etiket"><b>02</b> &nbsp;/&nbsp; Yolda</div>
+  <h2 style="margin-top:16px">Telefonda ve arabada<br><span>aynı plan.</span></h2>
+  <div class="yolda">
+    <img class="aa" src="img/oneri-aa.png" alt="Android Auto ekranında Mirava: varış saati, iki şarj durağı ve harita">
+    <img class="tel" src="img/oneri-surus.png" alt="Sürüş ekranı: düz devam edin, varış sabah 05:03, Antalya'ya vardığınızda yüzde 16 şarj">
+  </div>
+  <div class="ilkeler">
+    <div class="ilke"><span class="no">01</span><b>Tek bakışta anlaşılır</b><p>Önce en önemli şey görünür: ne zaman varacağınız ve vardığınızda ne kadar şarjınız kalacağı. Rakam kalabalığı yok.</p></div>
+    <div class="ilke"><span class="no">02</span><b>İnsan gibi konuşur</b><p>"Düz devam edin, Konya yönü." Yol numarası yerine tabelada gördüğünüz şehir. Yönlendirme doğal, kayıtlı bir Türkçe sesle gelir.</p></div>
+    <div class="ilke"><span class="no">03</span><b>Yolda kendini günceller</b><p>Bir durağı atlarsanız ya da rotadan çıkarsanız plan ve batarya hesabı hemen yeniden yapılır.</p></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="togg"><div class="kap">
+  <div class="bolum-ust">
+    <div><div class="ust-etiket"><b>03</b> &nbsp;/&nbsp; Togg sahipleri</div><h2>Togg için<br>baştan hazır.</h2></div>
+    <p>Togg T10X modelleri uygulamada hazır gelir. Plan, aracın kendi batarya ve şarj özelliklerine göre yapılır.</p>
+  </div>
+  <div class="sorular">
+    <div class="soru"><div class="no">01</div><h3>Aracınıza göre plan</h3><p>T10X seçildiğinde tüketim ve şarj hızı aracın kendi özelliklerine göre hesaplanır.</p></div>
+    <div class="soru"><div class="no">02</div><h3>Trugo durakları</h3><p>Trugo istasyonları her planda yer alır; Togg sahiplerine özel indirim fiyata yansır.</p></div>
+    <div class="soru"><div class="no">03</div><h3>Tek dokunuşla şarj</h3><p>Duraktaki "Trugo'da başlat" ile doğrudan Trugo uygulamasına geçersiniz.</p></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="ekip" style="padding-top:0"><div class="kap">
+  <div class="bolum-ust">
+    <div><div class="ust-etiket"><b>04</b> &nbsp;/&nbsp; Ekip</div><h2>Ürünün tamamını<br>yapan iki kişi.</h2></div>
+    <p>Mirava'yı Ankara'da, baştan sona kendimiz geliştiriyoruz: planlayıcı, mobil uygulama, Android Auto ve Türkçe ses.</p>
+  </div>
+  <div class="ekip">
+    <div class="kisi"><div class="rol">Kurucu ortak</div><h3>Celal Ekrem Torun</h3><div class="alan">Fizik · Gazi Üniversitesi</div><p>CERN'de kullanılan C++ aracı Clad'a katkı verdi. Mirava'yı yayımlayan şirketi yönetiyor.</p></div>
+    <div class="kisi"><div class="rol">Kurucu ortak</div><h3>Rıdvan Su</h3><div class="alan">Yazılım · C++ ve grafik programlama</div><p>Kendi render motorunu yazdı. Mirava'nın ilk sürümünü, rota planlayıcısını ve altyapısını kurdu.</p></div>
+  </div>
+</div></section>
+
+<section class="son"><div class="kap">
+  <img src="img/mirava.png" alt="">
+  <h2>Bir sonraki uzun yolunuzu planlayın.</h2>
+  <p>Mirava şu an Google Play'de kapalı testte. Herkese açık sürüm yakında.</p>
+  <a class="play" href="https://play.google.com/store/apps/details?id=com.nikingames.sarjrota" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20.3 12.6a.7.7 0 0 0 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6Z"/></svg>Google Play'de</a>
+</div></section>
+
+<footer><div class="kap">
+  <span><b>Mirava</b> &nbsp;/&nbsp; NikinGames</span>
+  <span class="sag"><a href="https://nikingames.github.io/sarjrota-gizlilik/">Gizlilik</a><a href="https://play.google.com/store/apps/details?id=com.nikingames.sarjrota" target="_blank" rel="noopener">Google Play</a><span>© 2026</span></span>
+</div></footer>
+</body>
+</html>
