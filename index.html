@@ -35,7 +35,7 @@ nav{margin-left:auto;display:flex;gap:26px;font-size:15px;font-weight:500;color:
 nav a:hover{color:var(--metin)}
 .play{display:inline-flex;align-items:center;gap:10px;background:var(--metin);color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px}
 .play svg{width:18px;height:18px}
-.play.acik{background:#fff;color:var(--metin)}
+.play{cursor:default}
 /* Giriş */
 .giris-bolum{padding:84px 0 40px;border-bottom:1px solid var(--cizgi)}
 .giris-izgara{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
@@ -47,7 +47,8 @@ nav a:hover{color:var(--metin)}
 .eylem{display:flex;gap:14px;margin-top:36px;align-items:center}
 .ikincil-baglanti{font-weight:600;font-size:15px;border-bottom:2px solid var(--turuncu);padding-bottom:2px}
 .telefon{display:flex;justify-content:center}
-.telefon img{width:100%;max-width:340px;filter:drop-shadow(0 30px 50px rgba(7,11,31,.28))}
+.cerceve{display:block;width:100%;border:11px solid #0d0e12;border-radius:54px;box-shadow:0 0 0 1.5px #3a3d48,0 34px 60px rgba(7,11,31,.30)}
+.telefon .cerceve{max-width:340px}
 /* Bölüm başlığı */
 .bolum{padding:110px 0}
 .bolum-ust{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;padding-bottom:40px;border-bottom:1px solid var(--cizgi)}
@@ -58,7 +59,7 @@ nav a:hover{color:var(--metin)}
 .soru{padding:40px 34px 44px;border-right:1px solid var(--cizgi)}
 .soru:last-child{border-right:none}
 .soru .no{font-size:13px;font-weight:700;color:var(--turuncu);letter-spacing:.1em}
-.soru h3{font-size:26px;letter-spacing:-.02em;margin:56px 0 12px}
+.soru h3{font-size:26px;letter-spacing:-.02em;margin:22px 0 12px}
 .soru p{font-size:16px;line-height:1.65;color:var(--ikincil)}
 .soru .cevap{margin-top:18px;padding-top:16px;border-top:1px solid var(--cizgi);font-size:15px;font-weight:600;color:var(--metin)}
 /* Koyu bölüm */
@@ -66,8 +67,8 @@ nav a:hover{color:var(--metin)}
 .koyu .ust-etiket{color:#9aa3c7}
 .koyu h2 span{color:var(--turuncu)}
 .yolda{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:center;margin-top:56px}
-.yolda .aa{width:100%;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)}
-.yolda .tel{width:100%;max-width:300px;border-radius:32px;justify-self:center;filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
+.yolda .aa{width:100%;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)}
+.yolda .tel{max-width:300px;justify-self:center;box-shadow:0 0 0 1.5px #3a3d48,0 30px 60px rgba(0,0,0,.55)}
 .ilkeler{margin-top:70px;border-top:1px solid rgba(255,255,255,.14)}
 .ilke{display:grid;grid-template-columns:70px 1fr 1.3fr;gap:24px;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:baseline}
 .ilke .no{color:var(--turuncu);font-weight:700;font-size:14px}
@@ -111,9 +112,8 @@ footer a:hover{color:var(--metin)}
 </head>
 <body>
 <header><div class="kap">
-  <a class="marka" href="#"><img src="img/mirava.png" alt="Mirava"><span>MİRAVA</span><i></i><small>2026</small></a>
+  <a class="marka" href="#"><img src="img/mirava-128.png" alt="Mirava"><span>MİRAVA</span></a>
   <nav><a href="#sorun">Neden</a><a href="#yolda">Yolda</a><a href="#togg">Togg</a><a href="#ekip">Ekip</a></nav>
-  <a class="play" href="https://play.google.com/store/apps/details?id=com.nikingames.sarjrota" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20.3 12.6a.7.7 0 0 0 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6Z"/></svg>Google Play</a>
 </div></header>
 
 <section class="giris-bolum"><div class="kap giris-izgara">
@@ -123,16 +123,16 @@ footer a:hover{color:var(--metin)}
     <div class="cizgi-vurgu"></div>
     <p class="giris" style="margin-top:26px">Mirava uzun yolu sizin yerinize planlar. Nerede duracağınızı, ne kadar şarj edeceğinizi, vardığınızda ne kadar şarjınız kalacağını ve yolculuğun kaça mal olacağını tek ekranda gösterir.</p>
     <div class="eylem">
-      <a class="play" href="https://play.google.com/store/apps/details?id=com.nikingames.sarjrota" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20.3 12.6a.7.7 0 0 0 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6Z"/></svg>Google Play'de</a>
+      <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20.3 12.6a.7.7 0 0 0 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6Z"/></svg>Yakında Google Play'de</span>
       <a class="ikincil-baglanti" href="#yolda">Nasıl çalışır</a>
     </div>
     <div class="meta">
-      <div><small>Kapsam</small>Türkiye'deki tüm şarj ağları</div>
+      <div><small>Kapsam</small>Türkiye'deki şarj ağları</div>
       <div><small>Ekran</small>Telefon ve Android Auto</div>
       <div><small>Ses</small>Doğal Türkçe yönlendirme</div>
     </div>
   </div>
-  <div class="telefon"><img src="img/oneri-rota.png" alt="Mirava'da Ankara'dan Antalya'ya plan: iki şarj molası ve her durakta batarya"></div>
+  <div class="telefon"><img class="cerceve" src="img/rota.jpg" alt="Mirava'da Ankara'dan Antalya'ya plan: iki şarj molası ve her durakta batarya"></div>
 </div></section>
 
 <section class="bolum" id="sorun"><div class="kap">
@@ -151,12 +151,12 @@ footer a:hover{color:var(--metin)}
   <div class="ust-etiket"><b>02</b> &nbsp;/&nbsp; Yolda</div>
   <h2 style="margin-top:16px">Telefonda ve arabada<br><span>aynı plan.</span></h2>
   <div class="yolda">
-    <img class="aa" src="img/oneri-aa.png" alt="Android Auto ekranında Mirava: varış saati, iki şarj durağı ve harita">
-    <img class="tel" src="img/oneri-surus.png" alt="Sürüş ekranı: düz devam edin, varış sabah 05:03, Antalya'ya vardığınızda yüzde 16 şarj">
+    <img class="aa" src="img/aa.jpg" alt="Android Auto ekranında Mirava: varış saati, iki şarj durağı ve harita">
+    <img class="tel cerceve" src="img/surus.jpg" alt="Sürüş ekranı: düz devam edin, varış sabah 05:03, Antalya'ya vardığınızda yüzde 16 şarj">
   </div>
   <div class="ilkeler">
     <div class="ilke"><span class="no">01</span><b>Tek bakışta anlaşılır</b><p>Önce en önemli şey görünür: ne zaman varacağınız ve vardığınızda ne kadar şarjınız kalacağı. Rakam kalabalığı yok.</p></div>
-    <div class="ilke"><span class="no">02</span><b>İnsan gibi konuşur</b><p>"Düz devam edin, Konya yönü." Yol numarası yerine tabelada gördüğünüz şehir. Yönlendirme doğal, kayıtlı bir Türkçe sesle gelir.</p></div>
+    <div class="ilke"><span class="no">02</span><b>İnsan gibi konuşur</b><p>"Düz devam edin, Konya yönü." Yol numarası yerine tabelada gördüğünüz şehir. Yönlendirme doğal bir Türkçe kadın sesiyle gelir.</p></div>
     <div class="ilke"><span class="no">03</span><b>Yolda kendini günceller</b><p>Bir durağı atlarsanız ya da rotadan çıkarsanız plan ve batarya hesabı hemen yeniden yapılır.</p></div>
   </div>
 </div></section>
@@ -185,15 +185,15 @@ footer a:hover{color:var(--metin)}
 </div></section>
 
 <section class="son"><div class="kap">
-  <img src="img/mirava.png" alt="">
+  <img src="img/mirava-128.png" alt="">
   <h2>Bir sonraki uzun yolunuzu planlayın.</h2>
-  <p>Mirava şu an Google Play'de kapalı testte. Herkese açık sürüm yakında.</p>
-  <a class="play" href="https://play.google.com/store/apps/details?id=com.nikingames.sarjrota" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20.3 12.6a.7.7 0 0 0 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6Z"/></svg>Google Play'de</a>
+  <p>Mirava şu an kapalı testte. Google Play'de herkese açık sürüm yakında.</p>
+  <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.2v17.6c0 .5.5.8.9.6L20.3 12.6a.7.7 0 0 0 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6Z"/></svg>Yakında Google Play'de</span>
 </div></section>
 
 <footer><div class="kap">
   <span><b>Mirava</b> &nbsp;/&nbsp; NikinGames</span>
-  <span class="sag"><a href="https://nikingames.github.io/sarjrota-gizlilik/">Gizlilik</a><a href="https://play.google.com/store/apps/details?id=com.nikingames.sarjrota" target="_blank" rel="noopener">Google Play</a><span>© 2026</span></span>
+  <span class="sag"><a href="gizlilik/">Gizlilik</a><span>© 2026</span></span>
 </div></footer>
 </body>
 </html>
